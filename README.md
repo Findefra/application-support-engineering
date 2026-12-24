@@ -1,14 +1,10 @@
 # Application Support Engineering
 
-Knowledge base for Application Support Engineers focused on website performance, speed, efficiency, and low transaction/response times.
+Knowledge base for Application Support Engineers focused on website performance, speed, efficiency, low transaction/response times, and proactive monitoring.
 
 ## Website Performance Testing Tools
 
-This repository documents leading online tools that analyze website speed, efficiency, request processing, and Core Web Vitals. Each tool has a dedicated page covering:
-
-- How to use it
-- Key metrics provided
-- Real-world examples and interpretation
+This repository documents leading online tools that analyze website speed, efficiency, request processing, and Core Web Vitals. Each tool has a dedicated page covering how to use it, key metrics, and real-world examples.
 
 ### Core Tools Covered
 
@@ -37,6 +33,27 @@ This repository documents leading online tools that analyze website speed, effic
 
 See [docs/metrics.md](docs/metrics.md) for definitions of LCP, INP, CLS, TTFB, FCP, TBT, Speed Index, and more.
 
+---
+
+## Synthetic Monitoring
+
+Proactive scripted checks that detect availability, functionality, and performance issues before real users are impacted.
+
+**Start here**: [docs/synthetic-monitoring/](docs/synthetic-monitoring/README.md)
+
+| Page | Focus |
+|------|-------|
+| [Strategy & Fundamentals](docs/synthetic-monitoring/strategy.md) | Concepts, synthetic vs RUM, prioritization |
+| [Tool Comparison](docs/synthetic-monitoring/tool-comparison.md) | 2026 platform landscape |
+| [Sample Scripts](docs/synthetic-monitoring/sample-scripts.md) | Playwright & k6 examples |
+| [Alerting Patterns](docs/synthetic-monitoring/alerting.md) | Noise reduction, routing, multi-region rules |
+| [Implementation Checklist](docs/synthetic-monitoring/checklist.md) | Rollout and operations checklist |
+| [E-commerce Checkout](docs/synthetic-monitoring/ecommerce-checkout.md) | Revenue-critical journey strategy |
+| [Multi-Region Strategies](docs/synthetic-monitoring/multi-region.md) | Global coverage and false-positive control |
+| [CI/CD Integration](docs/synthetic-monitoring/cicd-integration.md) | Pre-deploy, post-deploy, continuous checks |
+
+---
+
 ### Contribution
 
-PRs welcome for additional tools, updated examples, or playbooks for common Application Support scenarios (slow checkout, regional latency, third-party script regressions, etc.).
+PRs welcome for additional tools, updated examples, playbooks, or refinements to the synthetic monitoring guidance.
