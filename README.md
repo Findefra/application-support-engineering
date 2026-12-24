@@ -1,6 +1,6 @@
 # Application Support Engineering
 
-Knowledge base for Application Support Engineers focused on website performance, speed, efficiency, low transaction/response times, and proactive monitoring.
+Knowledge base for Application Support Engineers focused on website performance, speed, efficiency, low transaction/response times, proactive monitoring, and operational runbooks.
 
 ## Website Performance Testing Tools
 
@@ -54,6 +54,14 @@ Proactive scripted checks that detect availability, functionality, and performan
 
 ---
 
+## Operational Runbooks
+
+| Runbook | Description |
+|---------|-------------|
+| [Application Performance Monitoring & Support](docs/runbooks/application-performance-monitoring-runbook.md) | Enterprise standard operating procedure for performance monitoring, incident triage, escalation, communication, and post-incident review |
+
+---
+
 ### Contribution
 
-PRs welcome for additional tools, updated examples, playbooks, or refinements to the synthetic monitoring guidance.
+PRs welcome for additional tools, updated examples, playbooks, runbooks, or refinements to the synthetic monitoring and performance guidance.
