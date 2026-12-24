@@ -58,8 +58,16 @@ Proactive scripted checks that detect availability, functionality, and performan
 
 | Runbook | Description |
 |---------|-------------|
-| [Application Performance Monitoring & Support](docs/runbooks/application-performance-monitoring-runbook.md) | Enterprise standard operating procedure for performance monitoring, incident triage, escalation, communication, and post-incident review |
-| [Customer-Facing Status Communication Templates](docs/runbooks/customer-facing-status-communication-templates.md) | Ready-to-use public status page, email, social, and support reply templates for performance and availability incidents |
+| [Application Performance Monitoring & Support](docs/runbooks/application-performance-monitoring-runbook.md) | Enterprise SOP for performance monitoring, incident triage, escalation, and post-incident review |
+| [Customer-Facing Status Communication Templates](docs/runbooks/customer-facing-status-communication-templates.md) | Public status page, email, social, and support reply templates |
+| [Automated Status Updates](docs/runbooks/automated-status-updates.md) | Architecture and implementation for automating status page updates from alerts |
+
+### Automation Assets
+
+| Asset | Description |
+|-------|-------------|
+| [scripts/statuspage/](scripts/statuspage/) | Python CLI to create/update/resolve Atlassian Statuspage incidents using approved templates |
+| [.github/workflows/status-page-update.yml](.github/workflows/status-page-update.yml) | Manual/semi-automated GitHub Action for controlled status updates |
 
 ---
 
