@@ -160,7 +160,9 @@ Document every mitigation action and its result.
 
 ---
 
-## 7. Communication Templates
+## 7. Communication
+
+### Internal (Team / Incident Channel)
 
 **Initial SEV-1/2 Notification**
 ```
@@ -189,6 +191,14 @@ Resolution: <action>
 Duration: <start–end>
 Follow-up: Post-incident review scheduled
 ```
+
+### Customer-Facing (Public)
+
+For status page posts, customer emails, in-app banners, social updates, and support replies, use the dedicated template set:
+
+**→ [Customer-Facing Status Communication Templates](customer-facing-status-communication-templates.md)**
+
+That document includes ready-to-use templates for Investigating, Identified, Monitoring, Resolved, Regional Impact, Degraded Performance, Maintenance, Third-Party issues, and individual support replies.
 
 ---
 
@@ -254,6 +264,7 @@ When performance is degraded:
 
 ## 12. Related Documents & Tools
 
+- [Customer-Facing Status Communication Templates](customer-facing-status-communication-templates.md)
 - [Synthetic Monitoring Strategy](../synthetic-monitoring/strategy.md)
 - [Synthetic Monitoring Checklist](../synthetic-monitoring/checklist.md)
 - [E-commerce Checkout Monitoring](../synthetic-monitoring/ecommerce-checkout.md)
@@ -269,6 +280,7 @@ When performance is degraded:
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0 | 2026-12-23 | Application Support Engineering | Initial enterprise runbook |
+| 1.1 | 2026-12-23 | Application Support Engineering | Linked customer-facing status communication templates |
 
 ---
 
