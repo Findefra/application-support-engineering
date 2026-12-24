@@ -1,0 +1,6 @@
+{
+  "investigating": "We are currently investigating reports of slower than normal performance / intermittent errors affecting {product}.\n\nSome customers may experience delays or difficulty completing actions.\n\nOur team is actively working to identify the cause. We will provide an update within {next_update_minutes} minutes.\n\nPosted: {posted_at} UTC | Next update by: {next_update_at} UTC",
+  "identified": "We have identified the cause of the performance degradation affecting {product}.\n\nImpact: {impact_summary}\n\nOur engineers are implementing a fix. We expect improvement shortly and will confirm once service has stabilized.\n\nPosted: {posted_at} UTC | Next update by: {next_update_at} UTC",
+  "monitoring": "A fix has been deployed for the performance issue affecting {product}.\n\nWe are closely monitoring the service to confirm that performance has returned to normal for all users.\n\nIf you continue to experience problems, please refresh or contact support.\n\nPosted: {posted_at} UTC",
+  "resolved": "The performance issue affecting {product} has been resolved.\n\nNormal service has been restored. We apologize for any inconvenience this may have caused.\n\nStart: {started_at} UTC | Resolved: {posted_at} UTC"
+}
