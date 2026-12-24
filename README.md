@@ -59,6 +59,7 @@ Proactive scripted checks that detect availability, functionality, and performan
 | Runbook | Description |
 |---------|-------------|
 | [Application Performance Monitoring & Support](docs/runbooks/application-performance-monitoring-runbook.md) | Enterprise standard operating procedure for performance monitoring, incident triage, escalation, communication, and post-incident review |
+| [Customer-Facing Status Communication Templates](docs/runbooks/customer-facing-status-communication-templates.md) | Ready-to-use public status page, email, social, and support reply templates for performance and availability incidents |
 
 ---
 
