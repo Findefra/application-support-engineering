@@ -1,0 +1,113 @@
+name: Status Page Update
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "create | update | resolve"
+        required: true
+        type: choice
+        options:
+          - create
+          - update
+          - resolve
+      product:
+        description: "Customer-facing product or journey name"
+        required: true
+        type: string
+      status:
+        description: "Incident status (for create/update)"
+        required: false
+        type: choice
+        options:
+          - investigating
+          - identified
+          - monitoring
+          - resolved
+        default: investigating
+      incident_id:
+        description: "Existing incident ID (required for update/resolve)"
+        required: false
+        type: string
+      impact_summary:
+        description: "Short user-facing impact summary"
+        required: false
+        type: string
+        default: "Elevated errors or latency for some users"
+      component_status:
+        description: "Component status"
+        required: false
+        type: choice
+        options:
+          - degraded_performance
+          - partial_outage
+          - major_outage
+          - operational
+        default: degraded_performance
+      dry_run:
+        description: "Dry run (no public change)"
+        required: false
+        type: boolean
+        default: true
+
+jobs:
+  status-update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run status update
+        env:
+          STATUSPAGE_API_KEY: ${{ secrets.STATUSPAGE_API_KEY }}
+          STATUSPAGE_PAGE_ID: ${{ secrets.STATUSPAGE_PAGE_ID }}
+          STATUSPAGE_COMPONENT_ID: ${{ secrets.STATUSPAGE_COMPONENT_ID }}
+        run: |
+          set -euo pipefail
+          ARGS=(--product "${{ inputs.product }}")
+
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+
+          case "${{ inputs.action }}" in
+            create)
+              python scripts/statuspage/update_status.py create \
+                "${ARGS[@]}" \
+                --status "${{ inputs.status }}" \
+                --component-status "${{ inputs.component_status }}" \
+                --impact-summary "${{ inputs.impact_summary }}"
+              ;;
+            update)
+              if [ -z "${{ inputs.incident_id }}" ]; then
+                echo "incident_id is required for update" >&2
+                exit 1
+              fi
+              python scripts/statuspage/update_status.py update \
+                "${ARGS[@]}" \
+                --incident-id "${{ inputs.incident_id }}" \
+                --status "${{ inputs.status }}" \
+                --component-status "${{ inputs.component_status }}" \
+                --impact-summary "${{ inputs.impact_summary }}"
+              ;;
+            resolve)
+              if [ -z "${{ inputs.incident_id }}" ]; then
+                echo "incident_id is required for resolve" >&2
+                exit 1
+              fi
+              python scripts/statuspage/update_status.py resolve \
+                "${ARGS[@]}" \
+                --incident-id "${{ inputs.incident_id }}"
+              ;;
+            *)
+              echo "Unknown action" >&2
+              exit 1
+              ;;
+          esac
